@@ -242,6 +242,7 @@ const BookUploadForm = ({ onSubmit }: BookUploadFormProps) => {
                                 key={voiceKey}
                                 className={cn(
                                   "voice-selector-option",
+                                  "items-start justify-start",
                                   selected
                                     ? "voice-selector-option-selected"
                                     : "voice-selector-option-default"
@@ -253,9 +254,12 @@ const BookUploadForm = ({ onSubmit }: BookUploadFormProps) => {
                                   value={voiceKey}
                                   checked={selected}
                                   onChange={() => field.onChange(voiceKey)}
-                                  className="sr-only"
+                                  className="mt-1 h-4 w-4 shrink-0 accent-[var(--accent-warm)]"
                                 />
-                                <span className="font-serif text-base font-semibold">{voice.name}</span>
+                                <div className="space-y-1">
+                                  <p className="font-serif text-base font-bold text-[var(--text-primary)]">{voice.name}</p>
+                                  <p className="text-sm text-[var(--text-secondary)]">{voice.description}</p>
+                                </div>
                               </label>
                             )
                           })}
@@ -274,6 +278,7 @@ const BookUploadForm = ({ onSubmit }: BookUploadFormProps) => {
                                 key={voiceKey}
                                 className={cn(
                                   "voice-selector-option",
+                                  "items-start justify-start",
                                   selected
                                     ? "voice-selector-option-selected"
                                     : "voice-selector-option-default"
@@ -285,9 +290,12 @@ const BookUploadForm = ({ onSubmit }: BookUploadFormProps) => {
                                   value={voiceKey}
                                   checked={selected}
                                   onChange={() => field.onChange(voiceKey)}
-                                  className="sr-only"
+                                  className="mt-1 h-4 w-4 shrink-0 accent-[var(--accent-warm)]"
                                 />
-                                <span className="font-serif text-base font-semibold">{voice.name}</span>
+                                <div className="space-y-1">
+                                  <p className="font-serif text-base font-bold text-[var(--text-primary)]">{voice.name}</p>
+                                  <p className="text-sm text-[var(--text-secondary)]">{voice.description}</p>
+                                </div>
                               </label>
                             )
                           })}
