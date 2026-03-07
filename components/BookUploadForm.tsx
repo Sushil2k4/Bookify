@@ -27,6 +27,37 @@ type BookUploadFormProps = {
 
 type VoiceKey = keyof typeof voiceOptions
 
+type VoiceOptionProps = {
+  voiceKey: VoiceKey
+  voice: (typeof voiceOptions)[VoiceKey]
+  selected: boolean
+  fieldName: string
+  onChange: (v: VoiceKey) => void
+}
+
+const VoiceOption = ({ voiceKey, voice, selected, fieldName, onChange }: VoiceOptionProps) => (
+  <label
+    className={cn(
+      "voice-selector-option",
+      "items-start justify-start",
+      selected ? "voice-selector-option-selected" : "voice-selector-option-default"
+    )}
+  >
+    <input
+      type="radio"
+      name={fieldName}
+      value={voiceKey}
+      checked={selected}
+      onChange={() => onChange(voiceKey)}
+      className="mt-1 h-4 w-4 shrink-0 accent-[var(--accent-warm)]"
+    />
+    <div className="space-y-1">
+      <p className="font-serif text-base font-bold text-[var(--text-primary)]">{voice.name}</p>
+      <p className="text-sm text-[var(--text-secondary)]">{voice.description}</p>
+    </div>
+  </label>
+)
+
 const BookUploadForm = ({ onSubmit }: BookUploadFormProps) => {
   const form = useForm<BookUploadFormValues>({
     resolver: zodResolver(UploadSchema),
@@ -238,25 +269,14 @@ const BookUploadForm = ({ onSubmit }: BookUploadFormProps) => {
                             const selected = field.value === voiceKey
 
                             return (
-                              <label
+                              <VoiceOption
                                 key={voiceKey}
-                                className={cn(
-                                  "voice-selector-option",
-                                  selected
-                                    ? "voice-selector-option-selected"
-                                    : "voice-selector-option-default"
-                                )}
-                              >
-                                <input
-                                  type="radio"
-                                  name={field.name}
-                                  value={voiceKey}
-                                  checked={selected}
-                                  onChange={() => field.onChange(voiceKey)}
-                                  className="sr-only"
-                                />
-                                <span className="font-serif text-base font-semibold">{voice.name}</span>
-                              </label>
+                                voiceKey={voiceKey}
+                                voice={voice}
+                                selected={selected}
+                                fieldName={field.name}
+                                onChange={(value) => field.onChange(value)}
+                              />
                             )
                           })}
                         </div>
@@ -270,25 +290,14 @@ const BookUploadForm = ({ onSubmit }: BookUploadFormProps) => {
                             const selected = field.value === voiceKey
 
                             return (
-                              <label
+                              <VoiceOption
                                 key={voiceKey}
-                                className={cn(
-                                  "voice-selector-option",
-                                  selected
-                                    ? "voice-selector-option-selected"
-                                    : "voice-selector-option-default"
-                                )}
-                              >
-                                <input
-                                  type="radio"
-                                  name={field.name}
-                                  value={voiceKey}
-                                  checked={selected}
-                                  onChange={() => field.onChange(voiceKey)}
-                                  className="sr-only"
-                                />
-                                <span className="font-serif text-base font-semibold">{voice.name}</span>
-                              </label>
+                                voiceKey={voiceKey}
+                                voice={voice}
+                                selected={selected}
+                                fieldName={field.name}
+                                onChange={(value) => field.onChange(value)}
+                              />
                             )
                           })}
                         </div>
