@@ -24,14 +24,13 @@ const Hero = () => {
               </div>
               
               <div>
-                <Link href="/books/new">
-                  <Button 
-                    size="lg" 
-                    className="bg-[#212a3b] hover:bg-[#3d485e] text-white rounded-full px-10 py-6 h-auto text-base font-semibold shadow-md transition-all duration-300 hover:shadow-lg hover:scale-[1.02]"
-                  >
-                    Add New Book
-                  </Button>
-                </Link>
+                <Button 
+                  asChild
+                  size="lg" 
+                  className="bg-[#212a3b] hover:bg-[#3d485e] text-white rounded-full px-10 py-6 h-auto text-base font-semibold shadow-md transition-all duration-300 hover:shadow-lg hover:scale-[1.02]"
+                >
+                  <Link href="/books/new">Add New Book</Link>
+                </Button>
               </div>
             </div>
 

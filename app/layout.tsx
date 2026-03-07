@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import {Geist, Geist_Mono, IBM_Plex_Serif, Mona_Sans} from "next/font/google";
+import { IBM_Plex_Serif, Mona_Sans } from "next/font/google";
 import { ClerkProvider } from "@clerk/nextjs";
 
 import Navbar from "@/components/Navbar";
